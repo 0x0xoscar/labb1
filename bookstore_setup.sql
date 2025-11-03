@@ -1,0 +1,12 @@
+
+-- Uppgift 1
+DROP DATABASE IF EXISTS bookstore;
+CREATE DATABASE bookstore CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE bookstore;
+
+-- Uppgift 2
+CREATE TABLE language(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    code VARCHAR(8) NOT NULL UNIQUE,
+    name VARCHAR(8) NOT NULL
+) ENGINE=InnoDB;
