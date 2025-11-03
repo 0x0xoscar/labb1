@@ -2,3 +2,10 @@
 -- Uppgift 1
 CREATE TABLE successful_mission AS
     SELECT * FROM moon_mission WHERE outcome = "Successful";
+
+-- Uppgift 2
+ALTER TABLE successful_mission
+    ADD PRIMARY KEY (mission_id);
+
+ALTER TABLE successful_mission
+    MODIFY mission_id INT NOT NULL AUTO_INCREMENT;
