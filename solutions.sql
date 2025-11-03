@@ -9,3 +9,8 @@ ALTER TABLE successful_mission
 
 ALTER TABLE successful_mission
     MODIFY mission_id INT NOT NULL AUTO_INCREMENT;
+
+-- Uppgift 3
+    UPDATE successful_mission
+        SET operator = REPLACE(operator, ' ', '')
+        WHERE operator IS NOT NULL;
