@@ -11,6 +11,14 @@ ALTER TABLE successful_mission
     MODIFY mission_id INT NOT NULL AUTO_INCREMENT;
 
 -- Uppgift 3
-    UPDATE successful_mission
-        SET operator = REPLACE(operator, ' ', '')
-        WHERE operator IS NOT NULL;
+UPDATE successful_mission
+    SET operator = REPLACE(operator, ' ', '')
+    WHERE operator IS NOT NULL;
+
+UPDATE moon_mission
+    SET operator = REPLACE(operator, ' ', '')
+    WHERE operator IS NOT NULL;
+
+-- Uppgift 4
+DELETE FROM successful_mission
+    WHERE launch_date >= '2010-01-01';
