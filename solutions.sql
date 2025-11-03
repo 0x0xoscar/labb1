@@ -30,3 +30,9 @@ SELECT *, CONCAT(account.first_name, ' ', account.last_name) AS name,
         ELSE 'male'
     END AS gender
 FROM account;
+
+-- Uppgift 6
+DELETE FROM account
+    WHERE
+        CAST(LEFT(ssn, 2) AS UNSIGNED) < 70
+    AND CAST(SUBSTRING(ssn, LENGTH(ssn) - 1, 1) AS UNSIGNED) % 2 = 0;
