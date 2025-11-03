@@ -22,3 +22,11 @@ UPDATE moon_mission
 -- Uppgift 4
 DELETE FROM successful_mission
     WHERE launch_date >= '2010-01-01';
+
+-- Uppgift 5
+SELECT *, CONCAT(account.first_name, ' ', account.last_name) AS name,
+    CASE
+        WHEN CAST(SUBSTRING(ssn, LENGTH(ssn) - 1, 1) AS UNSIGNED) % 2 = 0 THEN 'female'
+        ELSE 'male'
+    END AS gender
+FROM account;
