@@ -47,3 +47,30 @@ CREATE TABLE inventory(
     FOREIGN KEY (store_id) REFERENCES bookstore(id),
     FOREIGN KEY (isbn) REFERENCES book(isbn)
 ) ENGINE=InnoDB;
+
+-- Uppgift 7
+INSERT INTO language(code, name) VALUES
+    ('sv', 'Swedish'),
+    ('en', 'English');
+
+-- Uppgift 8
+INSERT INTO author (first_name, last_name, birth_date) VALUES
+    ('Astrid', 'Lindgren', '1907-11-14'),
+    ('J.K', 'Rowling', '1965-07-31');
+
+-- Uppgift 9
+INSERT INTO book (isbn, title, language_id, price, publication_date, author_id) VALUES
+    ('9780000000001','Pippi Långstrump',1,199.00,'1945-11-26',1),
+    ('9780000000002','Harry Potter and the Prisoner of Azkaban',2,199.00,'1999-07-08',2);
+
+-- Uppgift 10
+INSERT INTO bookstore (name, city) VALUES
+    ('Akademibokhandeln', 'Örnsköldsvik'),
+    ('Akademibokhandeln', 'Umeå');
+
+-- Uppgift 11
+INSERT INTO inventory (store_id, isbn, amount) VALUES
+    (1, '9780000000001', 3),
+    (2, '9780000000002', 8);
+
+
