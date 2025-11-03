@@ -73,4 +73,27 @@ INSERT INTO inventory (store_id, isbn, amount) VALUES
     (1, '9780000000001', 3),
     (2, '9780000000002', 8);
 
+-- Uppgift 12
+DROP VIEW IF EXISTS total_author_book_value;
 
+CREATE VIEW total_author_book_value AS
+SELECT
+    CONCAT(a.first_name, ' ', a.last_name) AS name,
+    TIMESTAMPDIFF(YEAR, a.birth_date, CURDATE()) AS age,
+    COUNT(DISTINCT b.isbn) AS book_title_count,
+    IFNULL(SUM(b.price * i.amount), 0) AS inventory_value
+FROM author a
+         LEFT JOIN book b ON b.author_id = a.id
+         LEFT JOIN inventory i ON i.isbn = b.isbn
+GROUP BY a.id, a.first_name, a.last_name, a.birth_date;
+
+-- Uppgift 13
+CREATE USER IF NOT EXISTS 'dev_user'@'%' IDENTIFIED BY 'dev_password';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, CREATE VIEW, SHOW VIEW
+    ON bookstore.* TO 'dev_user'@'%';
+
+CREATE USER IF NOT EXISTS 'web_user'@'%' IDENTIFIED BY 'web_password';
+GRANT SELECT, INSERT, UPDATE, DELETE
+    ON bookstore.* TO 'web_user'@'%';
+
+FLUSH PRIVILEGES;
